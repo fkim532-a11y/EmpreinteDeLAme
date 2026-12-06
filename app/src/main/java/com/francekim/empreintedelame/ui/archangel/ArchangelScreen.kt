@@ -104,7 +104,7 @@ fun ArchangelScreen(navController: NavController) {
             }
             if (state is ArchangelUiState.Ready) {
                 Text(
-                    text      = stringResource(R.string.reading_screen_subtitle, (state as ArchangelUiState.Ready).firstName.split(" ", "-").first()),
+                    text      = stringResource(R.string.reading_screen_subtitle, (state as ArchangelUiState.Ready).firstName.split(" ").first()),
                     style     = MaterialTheme.typography.labelMedium,
                     color     = BlancNacre.copy(alpha = 0.55f),
                     textAlign = TextAlign.Center,
@@ -322,7 +322,7 @@ private fun buildArchangelShareText(
     info      : ArchangelInfo?
 ): String {
     val sb = StringBuilder()
-    sb.appendLine(context.getString(R.string.share_archangel_title, firstName.split(" ", "-").first()))
+    sb.appendLine(context.getString(R.string.share_archangel_title, firstName.split(" ").first()))
     sb.appendLine()
 
     if (!info?.name.isNullOrBlank()) {

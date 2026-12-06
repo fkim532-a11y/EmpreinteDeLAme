@@ -111,7 +111,7 @@ fun IdentityScreen(navController: NavController) {
             }
             if (state is IdentityUiState.Ready) {
                 Text(
-                    text      = stringResource(R.string.reading_screen_subtitle, (state as IdentityUiState.Ready).firstName.split(" ", "-").first()),
+                    text      = stringResource(R.string.reading_screen_subtitle, (state as IdentityUiState.Ready).firstName.split(" ").first()),
                     style     = MaterialTheme.typography.labelMedium,
                     color     = BlancNacre.copy(alpha = 0.55f),
                     textAlign = TextAlign.Center,
@@ -587,7 +587,7 @@ private fun buildIdentityShareText(
     eightSpiritual  : NumberInterpretation?
 ): String {
     val sb = StringBuilder()
-    sb.appendLine(context.getString(R.string.share_identity_title, firstName.split(" ", "-").first()))
+    sb.appendLine(context.getString(R.string.share_identity_title, firstName.split(" ").first()))
     sb.appendLine()
 
     sb.appendLine("🎭 " + context.getString(R.string.identity_expression_section).uppercase())

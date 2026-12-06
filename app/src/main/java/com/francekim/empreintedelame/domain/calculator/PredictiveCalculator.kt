@@ -111,7 +111,7 @@ object PredictiveCalculator {
         currentYear : Int,
         birthYear   : Int
     ): LetterTransit {
-        val firstWord = firstName.split(" ", "-").first()
+        val firstWord = firstName.split(" ").first()
         val letters   = normalizeAccents(firstWord).filter { it.isLetter() }
         val values    = letters.mapNotNull { letterToDigit(it) }
 

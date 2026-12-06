@@ -95,7 +95,7 @@ fun MirrorSoulScreen(navController: NavController) {
             }
             if (state is MirrorSoulUiState.Ready) {
                 Text(
-                    text      = stringResource(R.string.reading_screen_subtitle, (state as MirrorSoulUiState.Ready).firstName.split(" ", "-").first()),
+                    text      = stringResource(R.string.reading_screen_subtitle, (state as MirrorSoulUiState.Ready).firstName.split(" ").first()),
                     style     = MaterialTheme.typography.labelMedium,
                     color     = BlancNacre.copy(alpha = 0.55f),
                     textAlign = TextAlign.Center,

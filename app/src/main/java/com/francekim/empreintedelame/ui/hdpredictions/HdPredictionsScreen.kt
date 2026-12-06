@@ -117,7 +117,7 @@ fun HdPredictionsScreen(navController: NavController) {
             }
             if (state is HdPredictionsUiState.Ready) {
                 Text(
-                    text      = stringResource(R.string.reading_screen_subtitle, (state as HdPredictionsUiState.Ready).firstName.split(" ", "-").first()),
+                    text      = stringResource(R.string.reading_screen_subtitle, (state as HdPredictionsUiState.Ready).firstName.split(" ").first()),
                     style     = MaterialTheme.typography.labelMedium,
                     color     = BlancNacre.copy(alpha = 0.55f),
                     textAlign = TextAlign.Center,
@@ -416,7 +416,7 @@ private fun buildHdPredictionsShareText(
     val monthInfo   = ready.content.personalMonths[ready.personalMonth]
 
     val sb = StringBuilder()
-    sb.appendLine(context.getString(R.string.share_hd_predictions_title, firstName.split(" ", "-").first()))
+    sb.appendLine(context.getString(R.string.share_hd_predictions_title, firstName.split(" ").first()))
     sb.appendLine()
 
     sb.appendLine("🔮 " + context.getString(R.string.hd_predictions_gate_section).uppercase())

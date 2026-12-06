@@ -108,7 +108,7 @@ fun DestinyScreen(navController: NavController) {
             }
             if (state is DestinyUiState.Ready) {
                 Text(
-                    text      = stringResource(R.string.reading_screen_subtitle, (state as DestinyUiState.Ready).firstName.split(" ", "-").first()),
+                    text      = stringResource(R.string.reading_screen_subtitle, (state as DestinyUiState.Ready).firstName.split(" ").first()),
                     style     = MaterialTheme.typography.labelMedium,
                     color     = BlancNacre.copy(alpha = 0.55f),
                     textAlign = TextAlign.Center,
@@ -563,7 +563,7 @@ private fun buildDestinyShareText(
     eightSpiritual  : NumberInterpretation?
 ): String {
     val sb = StringBuilder()
-    sb.appendLine(context.getString(R.string.share_destiny_title, firstName.split(" ", "-").first()))
+    sb.appendLine(context.getString(R.string.share_destiny_title, firstName.split(" ").first()))
     sb.appendLine()
 
     sb.appendLine("🔮 " + context.getString(R.string.destiny_life_path_section).uppercase())

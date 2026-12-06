@@ -146,7 +146,7 @@ fun BiorhythmScreen(navController: NavController) {
             }
             if (state is BiorhythmUiState.Ready) {
                 Text(
-                    text      = stringResource(R.string.reading_screen_subtitle, (state as BiorhythmUiState.Ready).firstName.split(" ", "-").first()),
+                    text      = stringResource(R.string.reading_screen_subtitle, (state as BiorhythmUiState.Ready).firstName.split(" ").first()),
                     style     = MaterialTheme.typography.labelMedium,
                     color     = BlancNacre.copy(alpha = 0.55f),
                     textAlign = TextAlign.Center,
@@ -533,7 +533,7 @@ private fun buildBiorhythmShareText(
 ): String {
     val result = ready.result
     val sb = StringBuilder()
-    sb.appendLine(context.getString(R.string.share_biorhythm_title, ready.firstName.split(" ", "-").first()))
+    sb.appendLine(context.getString(R.string.share_biorhythm_title, ready.firstName.split(" ").first()))
     sb.appendLine()
 
     sb.appendLine(context.getString(R.string.biorhythm_synthesis_title).uppercase())

@@ -157,7 +157,7 @@ fun YiKingScreen(navController: NavController) {
             }
             if (firstName != null) {
                 Text(
-                    text      = stringResource(R.string.reading_screen_subtitle, firstName.split(" ", "-").first()),
+                    text      = stringResource(R.string.reading_screen_subtitle, firstName.split(" ").first()),
                     style     = MaterialTheme.typography.labelMedium,
                     color     = BlancNacre.copy(alpha = 0.55f),
                     textAlign = TextAlign.Center,
@@ -531,7 +531,7 @@ internal fun buildYiKingShareText(
     note      : String = ""
 ): String {
     val sb = StringBuilder()
-    sb.appendLine(context.getString(R.string.share_yiking_title, firstName.split(" ", "-").first()))
+    sb.appendLine(context.getString(R.string.share_yiking_title, firstName.split(" ").first()))
     sb.appendLine()
 
     if (!primary?.nom.isNullOrBlank()) {

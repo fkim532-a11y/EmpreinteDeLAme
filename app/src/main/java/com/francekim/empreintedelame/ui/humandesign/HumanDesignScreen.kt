@@ -125,7 +125,7 @@ fun HumanDesignScreen(navController: NavController) {
             }
             if (state is HumanDesignUiState.Ready) {
                 Text(
-                    text      = stringResource(R.string.reading_screen_subtitle, (state as HumanDesignUiState.Ready).firstName.split(" ", "-").first()),
+                    text      = stringResource(R.string.reading_screen_subtitle, (state as HumanDesignUiState.Ready).firstName.split(" ").first()),
                     style     = MaterialTheme.typography.labelMedium,
                     color     = BlancNacre.copy(alpha = 0.55f),
                     textAlign = TextAlign.Center,
@@ -525,7 +525,7 @@ private fun buildHumanDesignShareText(
     val definitionInfo = content.definitions[chart.definition.name]
 
     val sb = StringBuilder()
-    sb.appendLine(context.getString(R.string.share_human_design_title, firstName.split(" ", "-").first()))
+    sb.appendLine(context.getString(R.string.share_human_design_title, firstName.split(" ").first()))
     sb.appendLine()
 
     sb.appendLine("🔮 " + context.getString(R.string.human_design_strategy_section).uppercase())

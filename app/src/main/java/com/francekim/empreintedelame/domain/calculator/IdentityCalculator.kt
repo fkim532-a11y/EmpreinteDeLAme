@@ -23,8 +23,8 @@ object IdentityCalculator {
     ): IdentityProfile {
         val fullNorm       = normalizeAccents("$firstName $lastName")
         val lastNorm       = normalizeAccents(lastName)
-        // Premier prénom = premier mot avant espace ou tiret
-        val firstFirstNorm = normalizeAccents(firstName.split(" ", "-").first())
+        // Premier prénom = premier mot avant l'espace (un prénom composé « Jean-François » reste entier)
+        val firstFirstNorm = normalizeAccents(firstName.split(" ").first())
 
         val expression = sumLetters(fullNorm)
         val soul       = sumLetters(fullNorm) { it in VOWELS }

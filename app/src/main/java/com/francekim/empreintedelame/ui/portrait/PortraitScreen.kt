@@ -157,7 +157,7 @@ fun PortraitScreen(navController: NavController) {
             }
             if (state is PortraitUiState.Ready) {
                 Text(
-                    text      = stringResource(R.string.reading_screen_subtitle, (state as PortraitUiState.Ready).firstName.split(" ", "-").first()),
+                    text      = stringResource(R.string.reading_screen_subtitle, (state as PortraitUiState.Ready).firstName.split(" ").first()),
                     style     = MaterialTheme.typography.labelMedium,
                     color     = BlancNacre.copy(alpha = 0.55f),
                     textAlign = TextAlign.Center,
@@ -756,7 +756,7 @@ private fun buildPortraitShareText(
     arrowTexts      : Map<Arrow, ArrowInterpretation>
 ): String {
     val sb = StringBuilder()
-    sb.appendLine(context.getString(R.string.share_portrait_title, firstName.split(" ", "-").first()))
+    sb.appendLine(context.getString(R.string.share_portrait_title, firstName.split(" ").first()))
     sb.appendLine()
 
     // ── Grille de l'Âme ──────────────────────────────────────────────────
