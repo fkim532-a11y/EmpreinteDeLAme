@@ -1,5 +1,6 @@
 package com.francekim.empreintedelame.ui.compatibility
 
+import com.francekim.empreintedelame.ui.common.GalaxyBackground
 import android.app.Application
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -48,6 +49,7 @@ import com.francekim.empreintedelame.ui.theme.BleuNuitClair
 import com.francekim.empreintedelame.ui.theme.BleuNuitSombre
 import com.francekim.empreintedelame.ui.theme.Or
 import com.francekim.empreintedelame.ui.theme.VioletMoyen
+import com.francekim.empreintedelame.ui.theme.VioletLisible
 
 private enum class CompatTab(val labelRes: Int) {
     LOVE(R.string.compatibility_tab_love),
@@ -81,12 +83,7 @@ fun CompatibilityScreen(navController: NavController) {
     val state by vm.uiState.collectAsState()
 
     Box(modifier = Modifier.fillMaxSize()) {
-        Image(
-            painter = painterResource(R.drawable.bg_galaxy),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
+        GalaxyBackground(modifier = Modifier.fillMaxSize())
         Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)))
 
         Column(
@@ -438,7 +435,7 @@ private fun NatureBadge(nature: CompatibilityNature, score: Int) {
         Text(
             text  = stringResource(labelRes),
             style = MaterialTheme.typography.labelMedium,
-            color = VioletMoyen.copy(alpha = 0.90f)
+            color = VioletLisible.copy(alpha = 0.90f)
         )
     }
 }

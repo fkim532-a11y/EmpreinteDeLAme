@@ -1,5 +1,6 @@
 package com.francekim.empreintedelame.ui.destiny
 
+import com.francekim.empreintedelame.ui.common.GalaxyBackground
 import android.app.Application
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -43,12 +44,7 @@ fun DestinyScreen(navController: NavController) {
     val state by vm.uiState.collectAsState()
 
     Box(modifier = Modifier.fillMaxSize()) {
-        Image(
-            painter = painterResource(R.drawable.bg_galaxy),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
+        GalaxyBackground(modifier = Modifier.fillMaxSize())
         Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)))
 
         Column(
@@ -196,7 +192,7 @@ private fun DestinyContent(
         Text(
             text      = profile.lifePathDisplay,
             fontSize  = 80.sp,
-            color     = if (masterReduction(profile.lifePathReduced) != null) VioletMoyen else Or,
+            color     = if (masterReduction(profile.lifePathReduced) != null) VioletLisible else Or,
             textAlign = TextAlign.Center
         )
         Spacer(Modifier.height(4.dp))
@@ -356,7 +352,7 @@ private fun SommetCard(
                     text       = "✨ ${eightSpiritual.keyword}",
                     fontSize   = 12.sp,
                     lineHeight = 15.sp,
-                    color      = Color(0xFF6A1B9A),
+                    color      = VioletLisible,
                     textAlign  = TextAlign.Center
                 )
             }
@@ -432,7 +428,7 @@ private fun EightSpiritualBlock(
     Text(
         text          = stringResource(R.string.eight_reading_spiritual),
         style         = MaterialTheme.typography.labelSmall,
-        color         = VioletMoyen,
+        color         = VioletLisible,
         letterSpacing = 1.5.sp,
         textAlign     = TextAlign.Center
     )
@@ -440,7 +436,7 @@ private fun EightSpiritualBlock(
     Text(
         text  = eightSpiritual.keyword,
         style = MaterialTheme.typography.titleMedium,
-        color = VioletMoyen.copy(alpha = 0.85f)
+        color = VioletLisible.copy(alpha = 0.85f)
     )
     Text(
         text      = spiritualText,

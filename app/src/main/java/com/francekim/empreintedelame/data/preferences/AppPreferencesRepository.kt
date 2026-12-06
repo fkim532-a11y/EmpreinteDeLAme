@@ -49,6 +49,15 @@ class AppPreferencesRepository(private val context: Context) {
         context.dataStore.edit { it[appLanguageKey] = language }
     }
 
+    private val blackBackgroundKey = booleanPreferencesKey("black_background")
+
+    /** Fond noir uni à la place de la galaxie (réglage « Fond noir », ticket #2). Désactivé par défaut. */
+    val blackBackground: Flow<Boolean> = context.dataStore.data.map { it[blackBackgroundKey] ?: false }
+
+    suspend fun setBlackBackground(enabled: Boolean) {
+        context.dataStore.edit { it[blackBackgroundKey] = enabled }
+    }
+
     private val seenModuleIntrosKey = stringSetPreferencesKey("seen_module_intros")
 
     val seenModuleIntros: Flow<Set<String>> = context.dataStore.data.map { it[seenModuleIntrosKey] ?: emptySet() }

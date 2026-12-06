@@ -1,5 +1,6 @@
 package com.francekim.empreintedelame.ui.mirrorsoul
 
+import com.francekim.empreintedelame.ui.common.GalaxyBackground
 import android.app.Application
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -43,12 +44,7 @@ fun MirrorSoulScreen(navController: NavController) {
     val state by vm.uiState.collectAsStateWithLifecycle()
 
     Box(modifier = Modifier.fillMaxSize()) {
-        Image(
-            painter = painterResource(R.drawable.bg_galaxy),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
+        GalaxyBackground(modifier = Modifier.fillMaxSize())
         Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)))
 
         Column(

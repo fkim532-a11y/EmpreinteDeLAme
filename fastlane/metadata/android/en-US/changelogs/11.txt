@@ -1,0 +1,2 @@
+• New "Black background (OLED screens)" option in About: reading screens switch to a plain black background, easier to read and battery-friendly
+• Purple texts made lighter for better readability

@@ -23,6 +23,9 @@
     <string name="more_title">À propos</string>
     <string name="more_website_label">Mes autres applications</string>
     <string name="more_language_section">Langue</string>
+    <string name="more_display_section">Affichage</string>
+    <string name="more_black_background_title">Fond noir (écrans OLED)</string>
+    <string name="more_black_background_desc">Remplace l\'image de galaxie par un fond noir uni sur les écrans de lecture : plus lisible, et plus économe sur les écrans OLED</string>
     <string name="more_support_section">Soutenir</string>
     <string name="more_links_section">Autres applications</string>
     <string name="more_privacy_section">Confidentialité</string>

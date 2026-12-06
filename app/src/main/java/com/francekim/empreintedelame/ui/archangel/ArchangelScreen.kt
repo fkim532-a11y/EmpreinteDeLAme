@@ -1,5 +1,6 @@
 package com.francekim.empreintedelame.ui.archangel
 
+import com.francekim.empreintedelame.ui.common.GalaxyBackground
 import android.app.Application
 import android.graphics.BitmapFactory
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -46,12 +47,7 @@ fun ArchangelScreen(navController: NavController) {
     val state by vm.uiState.collectAsState()
 
     Box(modifier = Modifier.fillMaxSize()) {
-        Image(
-            painter = painterResource(R.drawable.bg_galaxy),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
+        GalaxyBackground(modifier = Modifier.fillMaxSize())
         Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)))
 
         Column(
@@ -178,7 +174,7 @@ private fun ArchangelContent(
         Text(
             text  = info?.keyword ?: "",
             style = MaterialTheme.typography.titleMedium,
-            color = VioletMoyen.copy(alpha = 0.90f)
+            color = VioletLisible.copy(alpha = 0.90f)
         )
 
         Spacer(Modifier.height(28.dp))

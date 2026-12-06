@@ -1,5 +1,6 @@
 package com.francekim.empreintedelame.ui.hdpredictions
 
+import com.francekim.empreintedelame.ui.common.GalaxyBackground
 import android.app.Application
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -52,12 +53,7 @@ fun HdPredictionsScreen(navController: NavController) {
     val hexagramLayer = rememberGraphicsLayer()
 
     Box(modifier = Modifier.fillMaxSize()) {
-        Image(
-            painter = painterResource(R.drawable.bg_galaxy),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
+        GalaxyBackground(modifier = Modifier.fillMaxSize())
         Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)))
 
         Column(
@@ -207,7 +203,7 @@ private fun HdPredictionsContent(
         Text(
             text      = gateReading?.yiKingName ?: "",
             style     = MaterialTheme.typography.labelMedium,
-            color     = VioletMoyen.copy(alpha = 0.90f),
+            color     = VioletLisible.copy(alpha = 0.90f),
             textAlign = TextAlign.Center
         )
         Spacer(Modifier.height(2.dp))
@@ -250,7 +246,7 @@ private fun HdPredictionsContent(
         Text(
             text      = monthInfo?.hdFocus ?: "",
             style     = MaterialTheme.typography.labelMedium,
-            color     = VioletMoyen.copy(alpha = 0.80f),
+            color     = VioletLisible.copy(alpha = 0.80f),
             textAlign = TextAlign.Center
         )
         Spacer(Modifier.height(12.dp))
@@ -278,7 +274,7 @@ private fun HdPredictionsContent(
         Text(
             text      = yearInfo?.hdTheme ?: "",
             style     = MaterialTheme.typography.labelMedium,
-            color     = VioletMoyen.copy(alpha = 0.80f),
+            color     = VioletLisible.copy(alpha = 0.80f),
             textAlign = TextAlign.Center
         )
         Spacer(Modifier.height(12.dp))
@@ -332,7 +328,7 @@ private fun LifeCycleBlock(
         cycle.isPast   -> R.string.hd_predictions_cycle_past
         else           -> R.string.hd_predictions_cycle_upcoming
     }
-    val statusColor = if (cycle.isActive) Or else VioletMoyen.copy(alpha = 0.80f)
+    val statusColor = if (cycle.isActive) Or else VioletLisible.copy(alpha = 0.80f)
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,

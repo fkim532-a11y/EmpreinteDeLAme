@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -39,6 +40,8 @@ import com.francekim.empreintedelame.ui.moduleintro.ModuleIntroScreen
 import com.francekim.empreintedelame.ui.moduleintro.ModuleIntroViewModel
 import com.francekim.empreintedelame.ui.moduleintro.moduleIntroContents
 import com.francekim.empreintedelame.ui.common.LocalizedContent
+import com.francekim.empreintedelame.ui.common.LocalBlackBackground
+import com.francekim.empreintedelame.ui.appearance.AppearanceViewModel
 import com.francekim.empreintedelame.ui.language.AppLanguageViewModel
 import com.francekim.empreintedelame.ui.onboarding.OnboardingScreen
 import com.francekim.empreintedelame.ui.onboarding.OnboardingViewModel
@@ -61,11 +64,16 @@ fun NavGraph(navController: NavHostController) {
         factory = androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory
             .getInstance(context.applicationContext as Application)
     )
+    val appearanceVm: AppearanceViewModel = viewModel(
+        factory = androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory
+            .getInstance(context.applicationContext as Application)
+    )
     val profile by vm.profile.collectAsState()
     val isReady by vm.isReady.collectAsState()
     val introSeen by introVm.introSeen.collectAsState()
     val introIsReady by introVm.isReady.collectAsState()
     val language by languageVm.language.collectAsState()
+    val blackBackground by appearanceVm.blackBackground.collectAsState()
 
     // Tant que Room / DataStore n'ont pas répondu, ne pas composer le NavHost : sinon le
     // startDestination choisi trop tôt (avant la lecture) provoque un flash
@@ -76,6 +84,7 @@ fun NavGraph(navController: NavHostController) {
     val start = if (!introSeen) Screen.Intro.route else postIntroRoute
 
     LocalizedContent(languageCode = language) {
+    CompositionLocalProvider(LocalBlackBackground provides blackBackground) {
     NavHost(
         navController      = navController,
         startDestination   = start,
@@ -190,8 +199,9 @@ fun NavGraph(navController: NavHostController) {
             MeScreen(navController = navController, vm = vm, initialSlot = slot)
         }
         composable(Screen.More.route) {
-            MoreScreen(navController = navController, languageVm = languageVm)
+            MoreScreen(navController = navController, languageVm = languageVm, appearanceVm = appearanceVm)
         }
+    }
     }
     }
 }

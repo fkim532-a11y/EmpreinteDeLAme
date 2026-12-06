@@ -1,5 +1,6 @@
 package com.francekim.empreintedelame.ui.archangelcard
 
+import com.francekim.empreintedelame.ui.common.GalaxyBackground
 import android.annotation.SuppressLint
 import android.app.Application
 import android.graphics.BitmapFactory
@@ -100,12 +101,7 @@ fun ArchangelCardScreen(navController: NavController) {
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        Image(
-            painter = painterResource(R.drawable.bg_galaxy),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
+        GalaxyBackground(modifier = Modifier.fillMaxSize())
         Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)))
 
         Column(

@@ -1,5 +1,6 @@
 package com.francekim.empreintedelame.ui.yiking
 
+import com.francekim.empreintedelame.ui.common.GalaxyBackground
 import android.app.Application
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
@@ -68,6 +69,7 @@ import com.francekim.empreintedelame.ui.navigation.Screen
 import com.francekim.empreintedelame.ui.theme.BlancNacre
 import com.francekim.empreintedelame.ui.theme.Or
 import com.francekim.empreintedelame.ui.theme.VioletMoyen
+import com.francekim.empreintedelame.ui.theme.VioletLisible
 import kotlinx.coroutines.launch
 
 @Composable
@@ -82,12 +84,7 @@ fun YiKingScreen(navController: NavController) {
     val hexagramLayer = rememberGraphicsLayer()
 
     Box(modifier = Modifier.fillMaxSize()) {
-        Image(
-            painter = painterResource(R.drawable.bg_galaxy),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
+        GalaxyBackground(modifier = Modifier.fillMaxSize())
         Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)))
 
         Column(
@@ -362,7 +359,7 @@ fun YiKingResultContent(
         Text(
             text  = primary?.nomChinois ?: "",
             style = MaterialTheme.typography.titleMedium,
-            color = VioletMoyen.copy(alpha = 0.90f)
+            color = VioletLisible.copy(alpha = 0.90f)
         )
 
         Spacer(Modifier.height(24.dp))
@@ -434,7 +431,7 @@ fun YiKingResultContent(
             )
             Spacer(Modifier.height(12.dp))
             Text(text = secondary.nom, style = MaterialTheme.typography.titleLarge, color = Or, textAlign = TextAlign.Center)
-            Text(text = secondary.nomChinois, style = MaterialTheme.typography.bodyMedium, color = VioletMoyen.copy(alpha = 0.90f))
+            Text(text = secondary.nomChinois, style = MaterialTheme.typography.bodyMedium, color = VioletLisible.copy(alpha = 0.90f))
             Spacer(Modifier.height(10.dp))
             BodyText(secondary.jugementGeneral)
         }

@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.sp
 import com.francekim.empreintedelame.ui.theme.BlancNacre
 import com.francekim.empreintedelame.ui.theme.Or
 import com.francekim.empreintedelame.ui.theme.VioletMoyen
+import com.francekim.empreintedelame.ui.theme.VioletLisible
 
 // Retourne la réduction d'un nombre maître (11→2, 22→4, 33→6), null sinon.
 fun masterReduction(n: Int): Int? = when (n) {
@@ -30,7 +31,7 @@ fun MasterNumberDisplay(
     defaultColor : Color = Or
 ) {
     val reduction = masterReduction(number)
-    val color     = if (reduction != null) VioletMoyen else defaultColor
+    val color     = if (reduction != null) VioletLisible else defaultColor
 
     Row(verticalAlignment = Alignment.Bottom) {
         Text(

@@ -23,6 +23,9 @@
     <string name="more_title">About</string>
     <string name="more_website_label">My other apps</string>
     <string name="more_language_section">Language</string>
+    <string name="more_display_section">Display</string>
+    <string name="more_black_background_title">Black background (OLED screens)</string>
+    <string name="more_black_background_desc">Replaces the galaxy picture with a plain black background on reading screens: easier to read, and saves battery on OLED screens</string>
     <string name="more_support_section">Support</string>
     <string name="more_links_section">Other apps</string>
     <string name="more_privacy_section">Privacy</string>

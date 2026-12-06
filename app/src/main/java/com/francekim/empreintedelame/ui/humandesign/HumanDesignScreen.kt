@@ -1,5 +1,6 @@
 package com.francekim.empreintedelame.ui.humandesign
 
+import com.francekim.empreintedelame.ui.common.GalaxyBackground
 import android.app.Application
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -58,12 +59,7 @@ fun HumanDesignScreen(navController: NavController) {
     val bodygraphLayer = rememberGraphicsLayer()
 
     Box(modifier = Modifier.fillMaxSize()) {
-        Image(
-            painter = painterResource(R.drawable.bg_galaxy),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
+        GalaxyBackground(modifier = Modifier.fillMaxSize())
         Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)))
 
         Column(
@@ -210,7 +206,7 @@ private fun HumanDesignContent(
         Text(
             text  = typeInfo?.keyword ?: "",
             style = MaterialTheme.typography.titleMedium,
-            color = VioletMoyen.copy(alpha = 0.90f)
+            color = VioletLisible.copy(alpha = 0.90f)
         )
 
         Spacer(Modifier.height(28.dp))
@@ -225,7 +221,7 @@ private fun HumanDesignContent(
         Text(
             text      = typeInfo?.strategy ?: "",
             style     = MaterialTheme.typography.titleSmall,
-            color     = VioletMoyen.copy(alpha = 0.90f),
+            color     = VioletLisible.copy(alpha = 0.90f),
             textAlign = TextAlign.Center
         )
         Spacer(Modifier.height(12.dp))
@@ -261,7 +257,7 @@ private fun HumanDesignContent(
         Text(
             text      = authorityInfo?.keyword ?: "",
             style     = MaterialTheme.typography.labelMedium,
-            color     = VioletMoyen.copy(alpha = 0.80f),
+            color     = VioletLisible.copy(alpha = 0.80f),
             textAlign = TextAlign.Center
         )
         Spacer(Modifier.height(12.dp))
@@ -436,7 +432,7 @@ private fun CenterRow(name: String, isDefined: Boolean, description: String?) {
                 else R.string.human_design_center_undefined
             ),
             style = MaterialTheme.typography.labelSmall,
-            color = if (isDefined) Or else VioletMoyen.copy(alpha = 0.80f)
+            color = if (isDefined) Or else VioletLisible.copy(alpha = 0.80f)
         )
         Spacer(Modifier.height(6.dp))
         BodyText(description)
@@ -460,7 +456,7 @@ private fun NamedInterpretationBlock(name: String, keyword: String?, description
             Text(
                 text  = keyword,
                 style = MaterialTheme.typography.labelSmall,
-                color = VioletMoyen.copy(alpha = 0.80f),
+                color = VioletLisible.copy(alpha = 0.80f),
                 textAlign = TextAlign.Center
             )
         }

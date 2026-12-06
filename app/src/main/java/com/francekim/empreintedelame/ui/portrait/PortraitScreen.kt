@@ -1,5 +1,6 @@
 package com.francekim.empreintedelame.ui.portrait
 
+import com.francekim.empreintedelame.ui.common.GalaxyBackground
 import android.app.Application
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Canvas
@@ -91,12 +92,7 @@ fun PortraitScreen(navController: NavController) {
     val state by vm.uiState.collectAsState()
 
     Box(modifier = Modifier.fillMaxSize()) {
-        Image(
-            painter = painterResource(R.drawable.bg_galaxy),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
+        GalaxyBackground(modifier = Modifier.fillMaxSize())
         Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)))
 
         Column(
@@ -270,7 +266,7 @@ private fun PortraitContent(
             Text(
                 text          = stringResource(R.string.eight_reading_spiritual),
                 style         = MaterialTheme.typography.labelSmall,
-                color         = VioletMoyen,
+                color         = VioletLisible,
                 letterSpacing = 1.5.sp,
                 textAlign     = TextAlign.Center
             )
@@ -278,7 +274,7 @@ private fun PortraitContent(
             Text(
                 text  = eightSpiritual.keyword,
                 style = MaterialTheme.typography.titleMedium,
-                color = VioletMoyen.copy(alpha = 0.85f)
+                color = VioletLisible.copy(alpha = 0.85f)
             )
             Text(
                 text      = eightSpiritual.unconscious,
@@ -495,14 +491,14 @@ private fun DualReadingLine(
             Text(
                 text          = stringResource(R.string.eight_reading_spiritual),
                 style         = MaterialTheme.typography.labelSmall,
-                color         = VioletMoyen,
+                color         = VioletLisible,
                 letterSpacing = 1.5.sp,
                 textAlign     = TextAlign.Center
             )
             Text(
                 text  = spiritualKeyword,
                 style = MaterialTheme.typography.labelMedium,
-                color = VioletMoyen.copy(alpha = 0.85f)
+                color = VioletLisible.copy(alpha = 0.85f)
             )
             Text(
                 text      = spiritualText,
@@ -643,7 +639,7 @@ private fun ArrowsLegend(arrows: PythagoreanArrows, arrowTexts: Map<Arrow, Arrow
         Text(
             text      = stringResource(R.string.portrait_empty_arrows),
             style     = MaterialTheme.typography.labelSmall,
-            color     = VioletMoyen.copy(alpha = 0.80f),
+            color     = VioletLisible.copy(alpha = 0.80f),
             textAlign = TextAlign.Center,
             modifier  = Modifier.fillMaxWidth()
         )
@@ -660,7 +656,7 @@ private fun ArrowsLegend(arrows: PythagoreanArrows, arrowTexts: Map<Arrow, Arrow
                 ArrowInterpretationBlock(
                     name  = stringResource(arrowNameRes(arrow)),
                     text  = arrowTexts[arrow]?.empty,
-                    color = VioletMoyen
+                    color = VioletLisible
                 )
             }
         }

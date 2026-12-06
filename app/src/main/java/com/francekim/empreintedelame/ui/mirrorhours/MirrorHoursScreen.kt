@@ -1,5 +1,6 @@
 package com.francekim.empreintedelame.ui.mirrorhours
 
+import com.francekim.empreintedelame.ui.common.GalaxyBackground
 import android.app.Application
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
@@ -66,12 +67,7 @@ fun MirrorHoursScreen(navController: NavController) {
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        Image(
-            painter = painterResource(R.drawable.bg_galaxy),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
+        GalaxyBackground(modifier = Modifier.fillMaxSize())
         Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)))
 
         Column(
@@ -193,7 +189,7 @@ private fun MirrorHourDetail(hour: String, info: MirrorHourInfo?) {
         Text(
             text      = info?.angel ?: "",
             style     = MaterialTheme.typography.titleMedium,
-            color     = VioletMoyen.copy(alpha = 0.90f),
+            color     = VioletLisible.copy(alpha = 0.90f),
             textAlign = TextAlign.Center
         )
 

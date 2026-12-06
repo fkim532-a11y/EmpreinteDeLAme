@@ -1,0 +1,2 @@
+• Nouvelle option « Fond noir (écrans OLED) » dans À propos : les écrans de lecture passent sur un fond noir uni, plus lisible et plus économe
+• Textes violets éclaircis pour une meilleure lisibilité

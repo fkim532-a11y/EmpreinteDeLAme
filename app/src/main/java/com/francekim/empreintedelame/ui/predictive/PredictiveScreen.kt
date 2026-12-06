@@ -1,5 +1,6 @@
 package com.francekim.empreintedelame.ui.predictive
 
+import com.francekim.empreintedelame.ui.common.GalaxyBackground
 import android.app.Application
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -47,12 +48,7 @@ fun PredictiveScreen(navController: NavController) {
     val state by vm.uiState.collectAsStateWithLifecycle()
 
     Box(modifier = Modifier.fillMaxSize()) {
-        Image(
-            painter = painterResource(R.drawable.bg_galaxy),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
+        GalaxyBackground(modifier = Modifier.fillMaxSize())
         Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)))
 
         Column(
@@ -524,7 +520,7 @@ private fun EightSpiritualBlock(value: Int, eightSpiritual: NumberInterpretation
     Text(
         text          = stringResource(R.string.eight_reading_spiritual),
         style         = MaterialTheme.typography.labelSmall,
-        color         = VioletMoyen,
+        color         = VioletLisible,
         letterSpacing = 1.5.sp,
         textAlign     = TextAlign.Center
     )
@@ -532,7 +528,7 @@ private fun EightSpiritualBlock(value: Int, eightSpiritual: NumberInterpretation
     Text(
         text  = eightSpiritual.keyword,
         style = MaterialTheme.typography.titleMedium,
-        color = VioletMoyen.copy(alpha = 0.85f)
+        color = VioletLisible.copy(alpha = 0.85f)
     )
     Text(
         text      = spiritualText,
@@ -612,7 +608,7 @@ private fun MirrorHoursRow(hours: List<Int>) {
                 Text(
                     text  = "%02d:xx".format(h),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = VioletMoyen
+                    color = VioletLisible
                 )
             }
         }

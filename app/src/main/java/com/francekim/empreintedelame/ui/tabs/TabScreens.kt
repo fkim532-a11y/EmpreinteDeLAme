@@ -4,6 +4,12 @@ import android.content.Intent
 import android.net.Uri
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
+import com.francekim.empreintedelame.ui.appearance.AppearanceViewModel
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.material3.Switch
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -51,9 +57,10 @@ private const val PAYPAL_URL   = "https://paypal.me/franckim64"
 private const val PRIVACY_URL  = "https://fkim532-a11y.github.io/tarots-legal/empreinte/privacy.html"
 
 @Composable
-fun MoreScreen(navController: NavController, languageVm: AppLanguageViewModel) {
+fun MoreScreen(navController: NavController, languageVm: AppLanguageViewModel, appearanceVm: AppearanceViewModel) {
     val context = LocalContext.current
     val language by languageVm.language.collectAsState()
+    val blackBackground by appearanceVm.blackBackground.collectAsState()
     val currentLanguage = language ?: java.util.Locale.getDefault().language
     Box(modifier = Modifier.fillMaxSize()) {
         Image(
@@ -102,6 +109,15 @@ fun MoreScreen(navController: NavController, languageVm: AppLanguageViewModel) {
                 LanguageCard(
                     selected = currentLanguage,
                     onSelect = { lang -> languageVm.setLanguage(lang) }
+                )
+
+                Spacer(Modifier.height(40.dp))
+
+                SectionHeader(stringResource(R.string.more_display_section))
+                Spacer(Modifier.height(4.dp))
+                BlackBackgroundCard(
+                    checked  = blackBackground,
+                    onChange = { appearanceVm.setBlackBackground(it) }
                 )
 
                 Spacer(Modifier.height(40.dp))
@@ -189,6 +205,46 @@ private fun LanguageCard(selected: String, onSelect: (String) -> Unit) {
             selected = selected == "en",
             modifier = Modifier.weight(1f),
             onClick  = { onSelect("en") }
+        )
+    }
+}
+
+// Réglage « Fond noir » : toute la carte est cliquable (Role.Switch pour TalkBack)
+@Composable
+private fun BlackBackgroundCard(checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(VioletNuit.copy(alpha = 0.45f))
+            .border(1.dp, Or.copy(alpha = 0.20f), RoundedCornerShape(16.dp))
+            .toggleable(value = checked, role = Role.Switch, onValueChange = onChange)
+            .padding(16.dp)
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text  = stringResource(R.string.more_black_background_title),
+                style = MaterialTheme.typography.titleSmall,
+                color = BlancNacre
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text  = stringResource(R.string.more_black_background_desc),
+                style = MaterialTheme.typography.bodySmall,
+                color = BlancNacre.copy(alpha = 0.70f)
+            )
+        }
+        Spacer(Modifier.width(12.dp))
+        Switch(
+            checked         = checked,
+            onCheckedChange = null,
+            colors          = SwitchDefaults.colors(
+                checkedThumbColor   = OrDore,
+                checkedTrackColor   = VioletMoyen.copy(alpha = 0.60f),
+                uncheckedThumbColor = BlancNacre.copy(alpha = 0.70f),
+                uncheckedTrackColor = Color.Transparent
+            )
         )
     }
 }

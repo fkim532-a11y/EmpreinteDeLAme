@@ -5,6 +5,8 @@ import androidx.compose.ui.graphics.Color
 // Palette Empreinte de l'Ame
 val VioletProfond   = Color(0xFF4A148C)
 val VioletMoyen     = Color(0xFF7B1FA2)
+// Violet des textes : #7B1FA2 n'offrait que 2,3:1 de contraste sur le fond sombre (ticket #2), celui-ci 6:1
+val VioletLisible   = Color(0xFFB07BD6)
 val VioletClair     = Color(0xFFCE93D8)
 val VioletTresClair = Color(0xFFEDE7F6)
 
