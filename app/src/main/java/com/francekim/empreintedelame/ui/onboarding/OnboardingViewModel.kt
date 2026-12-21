@@ -53,6 +53,8 @@ class OnboardingViewModel(app: Application) : AndroidViewModel(app) {
         birthMinute: Int,
         birthCity: String,
         birthUtcOffsetMinutes: Int,
+        birthCountryCode: String,
+        birthZoneId: String,
         slot: Int = 1
     ) {
         repo.save(
@@ -66,7 +68,9 @@ class OnboardingViewModel(app: Application) : AndroidViewModel(app) {
                 birthHour              = birthHour,
                 birthMinute            = birthMinute,
                 birthCity              = birthCity.trim(),
-                birthUtcOffsetMinutes  = birthUtcOffsetMinutes
+                birthUtcOffsetMinutes  = birthUtcOffsetMinutes,
+                birthCountryCode       = birthCountryCode,
+                birthZoneId            = birthZoneId
             )
         )
     }

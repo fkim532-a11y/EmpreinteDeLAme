@@ -1,0 +1,4 @@
+• Nouvelle page « Ma journée », ouverte depuis l'accueil : Jour Personnel, Porte du Jour, biorythmes et Miroir de l'Âme réunis sur un seul écran
+• Pays de naissance dans le profil : le décalage horaire se calcule maintenant pour tous les pays, heure d'été comprise
+• Profils déjà créés : choisis ton pays de naissance pour vérifier le décalage horaire, utilisé par le Human Design
+• Textes plus faciles à lire dans le Yi-King, le Tirage à une carte et Compatibilité

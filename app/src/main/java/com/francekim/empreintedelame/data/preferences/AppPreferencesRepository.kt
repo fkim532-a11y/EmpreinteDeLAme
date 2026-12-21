@@ -58,6 +58,15 @@ class AppPreferencesRepository(private val context: Context) {
         context.dataStore.edit { it[blackBackgroundKey] = enabled }
     }
 
+    private val utcCheckNoteSeenKey = booleanPreferencesKey("utc_check_note_seen")
+
+    /** Message « Vérifie ton heure de naissance » (version 1.8), montré une seule fois. */
+    val utcCheckNoteSeen: Flow<Boolean> = context.dataStore.data.map { it[utcCheckNoteSeenKey] ?: false }
+
+    suspend fun setUtcCheckNoteSeen() {
+        context.dataStore.edit { it[utcCheckNoteSeenKey] = true }
+    }
+
     private val seenModuleIntrosKey = stringSetPreferencesKey("seen_module_intros")
 
     val seenModuleIntros: Flow<Set<String>> = context.dataStore.data.map { it[seenModuleIntrosKey] ?: emptySet() }

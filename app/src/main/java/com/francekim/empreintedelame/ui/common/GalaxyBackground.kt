@@ -17,7 +17,7 @@ val LocalBlackBackground = staticCompositionLocalOf { false }
 
 /**
  * Fond des écrans : l'image de galaxie, ou un noir uni si le réglage « Fond noir » est actif.
- * Utilisé seulement par les 13 écrans de lecture (textes longs). Accueil, introduction, Profils,
+ * Utilisé seulement par les 13 écrans de lecture (textes longs) et « Ma journée ». Accueil, introduction, Profils,
  * Méditation, À propos, historiques et entrées de modules gardent toujours la galaxie.
  */
 @Composable

@@ -73,7 +73,6 @@
     <string name="profile_field_hour">Heure</string>
     <string name="profile_field_minutes">Minutes</string>
     <string name="profile_ph_hour">HH</string>
-    <string name="profile_field_birthcity">Ville de naissance</string>
     <string name="profile_err_firstname">Merci d\'entrer votre prénom.</string>
     <string name="profile_err_lastname">Merci d\'entrer votre nom.</string>
     <string name="profile_err_day">Jour invalide.</string>
@@ -90,8 +89,16 @@
     <string name="profile_err_utc_offset">Décalage UTC invalide (entre -12 et +14, ex : +1 ou +5.5).</string>
     <string name="profile_err_utc_offset_auto">Renseigne d\'abord le jour, le mois et l\'année de naissance pour calculer automatiquement.</string>
     <string name="profile_utc_offset_auto_button">Calculer</string>
-    <string name="profile_utc_offset_help">Le bouton « Calculer » applique automatiquement ces règles pour la France, à partir de la date et de l\'heure de naissance déjà saisies.</string>
-    <string name="profile_utc_offset_help_other_countries">Pour une naissance hors de France, indique toi-même le décalage horaire par rapport à l\'heure de Greenwich (UTC) à l\'heure de ta naissance.</string>
+    <string name="profile_utc_offset_help">Choisis ton pays de naissance, puis touche Calculer. Tu peux aussi corriger le décalage à la main.</string>
+    <string name="profile_utc_offset_done">✓ Décalage calculé : %1$s (%2$s, le %3$02d/%4$02d/%5$d à %6$d h %7$02d)</string>
+    <string name="profile_utc_offset_check_link">Vérifier sur timeanddate.com (en anglais) ↗</string>
+    <string name="profile_field_birth_country">Pays de naissance</string>
+    <string name="profile_field_birth_zone">Grande ville à la même heure</string>
+    <string name="profile_err_birth_zone">Choisis d\'abord une grande ville à la même heure.</string>
+    <string name="profile_err_birth_country">Choisis d\'abord le pays de naissance.</string>
+    <string name="profile_utc_check_hint">⚠ Choisis le pays, puis touche « Calculer » pour vérifier le décalage.</string>
+    <string name="profile_picker_search">Rechercher</string>
+    <string name="profile_picker_empty">Aucun résultat</string>
 
     <!-- Écran Human Design -->
     <string name="human_design_subtitle">Votre BodyGraph</string>
@@ -422,4 +429,17 @@
     <string name="compatibility_hd_centers_section">Centres</string>
     <string name="compatibility_no_hd_message">Renseignez l\'heure de naissance des deux profils pour débloquer la lecture Human Design.</string>
     <string name="share_compatibility_title">✨ Compatibilité %1$s &amp; %2$s</string>
+
+    <!-- Message après la mise à jour 1.8 -->
+    <string name="utc_note_title">Vérifie ton heure de naissance</string>
+    <string name="utc_note_text">Le décalage horaire se calcule maintenant tout seul, à partir du pays de naissance. S\'il avait été mal saisi, le Human Design peut être faux.\n\nÀ vérifier : %1$s\n\nDans chaque profil : choisis le pays, touche « Calculer », puis enregistre.</string>
+    <string name="utc_note_later">Plus tard</string>
+    <string name="utc_note_check">Vérifier</string>
+
+    <!-- Ma journée -->
+    <string name="home_day_button">✦ Ma journée ›</string>
+    <string name="day_title">Ma journée</string>
+    <string name="day_no_profile">Renseignez votre profil\ndans l\'onglet « Profils »\npour découvrir votre journée.</string>
+    <string name="day_answer">Répondre</string>
+    <string name="day_read_answer">Relire ma réponse</string>
 </resources>

@@ -1,6 +1,8 @@
 package com.francekim.empreintedelame.ui.onboarding
 
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -33,11 +35,12 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.francekim.empreintedelame.R
 import com.francekim.empreintedelame.data.model.UserProfile
-import com.francekim.empreintedelame.domain.calculator.FranceUtcOffsetCalculator
+import com.francekim.empreintedelame.domain.calculator.BirthUtcOffsetCalculator
 import com.francekim.empreintedelame.ui.common.PageIndicator
 import com.francekim.empreintedelame.ui.navigation.Screen
 import com.francekim.empreintedelame.ui.theme.*
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 // ─── Onboarding (1ère ouverture) ─────────────────────────────────────────────
 
@@ -93,7 +96,9 @@ fun OnboardingScreen(
                             birthHour              = profile.birthHour,
                             birthMinute            = profile.birthMinute,
                             birthCity              = profile.birthCity,
-                            birthUtcOffsetMinutes  = profile.birthUtcOffsetMinutes
+                            birthUtcOffsetMinutes  = profile.birthUtcOffsetMinutes,
+                            birthCountryCode       = profile.birthCountryCode,
+                            birthZoneId            = profile.birthZoneId,
                         )
                         navController.navigate(Screen.Home.route) {
                             popUpTo(Screen.Onboarding.route) { inclusive = true }
@@ -218,6 +223,8 @@ fun MeScreen(navController: NavController, vm: OnboardingViewModel = viewModel()
                                     birthMinute             = profile.birthMinute,
                                     birthCity               = profile.birthCity,
                                     birthUtcOffsetMinutes   = profile.birthUtcOffsetMinutes,
+                                    birthCountryCode        = profile.birthCountryCode,
+                                    birthZoneId             = profile.birthZoneId,
                                     slot                    = slot
                                 )
                                 saved = true
@@ -295,9 +302,46 @@ private fun ProfileFieldsForm(
     var birthYear  by rememberSaveable(existingProfile) { mutableStateOf(existingProfile?.birthYear?.toString()  ?: "") }
     var birthHour  by rememberSaveable(existingProfile) { mutableStateOf(if ((existingProfile?.birthHour ?: 0) > 0) existingProfile!!.birthHour.toString() else "") }
     var birthMin   by rememberSaveable(existingProfile) { mutableStateOf(if ((existingProfile?.birthMinute ?: 0) > 0) existingProfile!!.birthMinute.toString() else "") }
-    var birthCity  by rememberSaveable(existingProfile) { mutableStateOf(existingProfile?.birthCity  ?: "") }
     var utcOffset  by rememberSaveable(existingProfile) { mutableStateOf(existingProfile?.let { formatUtcOffset(it.birthUtcOffsetMinutes) } ?: "") }
     var error      by rememberSaveable { mutableStateOf("") }
+    var calcError  by rememberSaveable { mutableStateOf("") }   // affiché sous « Calculer », à la place de l'aide
+    var calcDone   by rememberSaveable(existingProfile) { mutableStateOf("") }   // idem, quand le calcul est fait
+
+    // France proposée d'avance pour un nouveau profil ; pays vide pour un ancien profil qui n'en a pas
+    val locale      = Locale.getDefault()
+    var countryCode by rememberSaveable(existingProfile) { mutableStateOf(if (existingProfile == null) "FR" else existingProfile.birthCountryCode) }
+    var zoneId      by rememberSaveable(existingProfile) { mutableStateOf(if (existingProfile == null) "Europe/Paris" else existingProfile.birthZoneId) }
+    val countries   = remember(locale) { birthCountries(locale) }
+    val zones       = remember(locale, countryCode) { birthZones(countryCode, locale) }
+
+    // Renvoie "" si le calcul est fait, sinon ce qu'il manque pour le faire
+    fun calculateUtcOffset(): String {
+        val d = birthDay.toIntOrNull()
+        val m = birthMonth.toIntOrNull()
+        val y = birthYear.toIntOrNull()
+        if (d == null || m == null || y == null) return context.getString(R.string.profile_err_utc_offset_auto)
+        if (countryCode.isEmpty()) return context.getString(R.string.profile_err_birth_country)
+        if (zoneId.isEmpty()) return context.getString(R.string.profile_err_birth_zone)
+        val h  = birthHour.toIntOrNull() ?: 0
+        val mn = birthMin.toIntOrNull()  ?: 0
+        val minutes = BirthUtcOffsetCalculator.calculateOffsetMinutes(zoneId, y, m, d, h, mn)
+        // « 0 » affiché (Londres en hiver) : un champ vide ferait croire que rien n'a été calculé
+        utcOffset = if (minutes == 0) "0" else formatUtcOffset(minutes)
+        val cities = birthZones(countryCode, locale)
+        val place  = if (cities.size > 1) cities.first { it.id == zoneId }.name
+                     else countries.first { it.id == countryCode }.name
+        calcDone = context.getString(R.string.profile_utc_offset_done, utcOffset, place, d, m, y, h, mn)
+        return ""
+    }
+
+    // Après un changement de pays ou de ville, l'ancien décalage ne vaut plus rien
+    fun onPlaceChanged() {
+        utcOffset = ""
+        calcDone = ""
+        calculateUtcOffset()
+        calcError = ""
+        onFieldChanged()
+    }
 
     ProfileField(stringResource(R.string.profile_field_firstname), firstName, KeyboardCapitalization.Words) { firstName = it; onFieldChanged() }
     Spacer(Modifier.height(14.dp))
@@ -310,16 +354,16 @@ private fun ProfileFieldsForm(
         ProfileFieldSmall(
             stringResource(R.string.profile_field_day),
             birthDay, stringResource(R.string.profile_ph_day), 2
-        ) { birthDay = it.filter(Char::isDigit); onFieldChanged() }
+        ) { birthDay = it.filter(Char::isDigit); calcDone = ""; onFieldChanged() }
         ProfileFieldSmall(
             stringResource(R.string.profile_field_month),
             birthMonth, stringResource(R.string.profile_ph_month), 2
-        ) { birthMonth = it.filter(Char::isDigit); onFieldChanged() }
+        ) { birthMonth = it.filter(Char::isDigit); calcDone = ""; onFieldChanged() }
         ProfileFieldSmall(
             stringResource(R.string.profile_field_year),
             birthYear, stringResource(R.string.profile_ph_year), 4,
             Modifier.weight(1.5f)
-        ) { birthYear = it.filter(Char::isDigit); onFieldChanged() }
+        ) { birthYear = it.filter(Char::isDigit); calcDone = ""; onFieldChanged() }
     }
     Spacer(Modifier.height(24.dp))
 
@@ -330,22 +374,40 @@ private fun ProfileFieldsForm(
             stringResource(R.string.profile_field_hour),
             birthHour, stringResource(R.string.profile_ph_hour), 2,
             Modifier.weight(1f)
-        ) { birthHour = it.filter(Char::isDigit); onFieldChanged() }
+        ) { birthHour = it.filter(Char::isDigit); calcDone = ""; onFieldChanged() }
         ProfileFieldSmall(
             stringResource(R.string.profile_field_minutes),
             birthMin, stringResource(R.string.profile_ph_month), 2,
             Modifier.weight(1f)
-        ) { birthMin = it.filter(Char::isDigit); onFieldChanged() }
+        ) { birthMin = it.filter(Char::isDigit); calcDone = ""; onFieldChanged() }
     }
     Spacer(Modifier.height(24.dp))
 
-    ProfileField(stringResource(R.string.profile_field_birthcity), birthCity, KeyboardCapitalization.Words) { birthCity = it; onFieldChanged() }
+    PickerField(stringResource(R.string.profile_field_birth_country), countries, countryCode) { code ->
+        countryCode = code
+        zoneId = birthZones(code, locale).singleOrNull()?.id ?: ""
+        onPlaceChanged()
+    }
+    // Profil d'avant la version 1.8 : son décalage a été saisi à la main
+    val hasBirthTime = (birthHour.toIntOrNull() ?: 0) != 0 || (birthMin.toIntOrNull() ?: 0) != 0
+    if (existingProfile != null && countryCode.isEmpty() && hasBirthTime) {
+        Spacer(Modifier.height(6.dp))
+        Text(stringResource(R.string.profile_utc_check_hint), color = Or, style = MaterialTheme.typography.bodySmall)
+    }
     Spacer(Modifier.height(14.dp))
+
+    if (zones.size > 1) {
+        PickerField(stringResource(R.string.profile_field_birth_zone), zones, zoneId) { id ->
+            zoneId = id
+            onPlaceChanged()
+        }
+        Spacer(Modifier.height(14.dp))
+    }
 
     Row(verticalAlignment = Alignment.CenterVertically) {
         OutlinedTextField(
             value = utcOffset,
-            onValueChange = { utcOffset = it; onFieldChanged() },
+            onValueChange = { utcOffset = it; calcDone = ""; onFieldChanged() },
             label = { Text(stringResource(R.string.profile_field_utc_offset), color = BlancNacre.copy(alpha = 0.60f)) },
             placeholder = { Text(stringResource(R.string.profile_ph_utc_offset), color = BlancNacre.copy(alpha = 0.30f)) },
             singleLine = true,
@@ -356,35 +418,29 @@ private fun ProfileFieldsForm(
         )
         Spacer(Modifier.width(8.dp))
         TextButton(onClick = {
-            val d = birthDay.toIntOrNull()
-            val m = birthMonth.toIntOrNull()
-            val y = birthYear.toIntOrNull()
-            if (d == null || m == null || y == null) {
-                error = context.getString(R.string.profile_err_utc_offset_auto)
-            } else {
-                val h  = birthHour.toIntOrNull() ?: 0
-                val mn = birthMin.toIntOrNull()  ?: 0
-                utcOffset = formatUtcOffset(FranceUtcOffsetCalculator.calculateOffsetMinutes(y, m, d, h, mn))
-                error = ""
-                onFieldChanged()
-            }
+            calcError = calculateUtcOffset()
+            if (calcError.isEmpty()) onFieldChanged()
         }) {
             Text(stringResource(R.string.profile_utc_offset_auto_button), color = Or, style = MaterialTheme.typography.labelMedium)
         }
     }
     Spacer(Modifier.height(6.dp))
     Text(
-        text  = stringResource(R.string.profile_utc_offset_help),
+        text  = calcError.ifEmpty { calcDone.ifEmpty { stringResource(R.string.profile_utc_offset_help) } },
         style = MaterialTheme.typography.bodySmall,
-        color = BlancNacre.copy(alpha = 0.60f)
+        color = when {
+            calcError.isNotEmpty() -> Color(0xFFFF6B6B)
+            calcDone.isNotEmpty()  -> Color(0xFF81C784)
+            else                   -> BlancNacre
+        }
     )
-    Spacer(Modifier.height(4.dp))
-    Text(
-        text  = stringResource(R.string.profile_utc_offset_help_other_countries),
-        style = MaterialTheme.typography.bodySmall,
-        color = BlancNacre.copy(alpha = 0.60f)
-    )
-    Spacer(Modifier.height(32.dp))
+    TextButton(onClick = {
+        val url = utcOffsetCheckUrl(countryCode, zoneId, birthYear.toIntOrNull())
+        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }) {
+        Text(stringResource(R.string.profile_utc_offset_check_link), color = Or, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
+    }
+    Spacer(Modifier.height(20.dp))
 
     if (error.isNotEmpty()) {
         Text(error, color = Color(0xFFFF6B6B), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
@@ -408,8 +464,10 @@ private fun ProfileFieldsForm(
                         birthYear              = birthYear.toInt(),
                         birthHour              = birthHour.toIntOrNull() ?: 0,
                         birthMinute            = birthMin.toIntOrNull()  ?: 0,
-                        birthCity              = birthCity.trim(),
-                        birthUtcOffsetMinutes  = parseUtcOffsetMinutes(utcOffset)
+                        birthCity              = existingProfile?.birthCity ?: "",   // plus demandée ; les villes déjà saisies sont conservées
+                        birthUtcOffsetMinutes  = parseUtcOffsetMinutes(utcOffset),
+                        birthCountryCode       = countryCode,
+                        birthZoneId            = zoneId
                     )
                 )
             }
@@ -470,7 +528,7 @@ private fun RowScope.ProfileFieldSmall(
 }
 
 @Composable
-private fun profileFieldColors() = OutlinedTextFieldDefaults.colors(
+internal fun profileFieldColors() = OutlinedTextFieldDefaults.colors(
     focusedTextColor        = BlancNacre,
     unfocusedTextColor      = BlancNacre,
     focusedBorderColor      = Or.copy(alpha = 0.70f),
@@ -513,7 +571,7 @@ private fun validateProfile(
 
 // ─── Décalage UTC de naissance ────────────────────────────────────────────────
 // Saisi librement en heures décimales (ex. "+1", "-5", "+5.5") plutôt qu'un
-// nom de fuseau IANA, faute de géocodage disponible dans ce projet hors-ligne.
+// nom de fuseau IANA, ou rempli par « Calculer » d'après le pays de naissance.
 
 private fun parseUtcOffsetMinutes(text: String): Int {
     val hours = text.replace(",", ".").toDoubleOrNull() ?: return 0

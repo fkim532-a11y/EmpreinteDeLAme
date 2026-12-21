@@ -11,7 +11,7 @@ import com.francekim.empreintedelame.data.model.MirrorSoulAnswerEntity
 import com.francekim.empreintedelame.data.model.UserProfile
 import com.francekim.empreintedelame.data.model.YiKingCastEntity
 
-@Database(entities = [UserProfile::class, YiKingCastEntity::class, ArchangelCardCastEntity::class, MirrorSoulAnswerEntity::class], version = 6)
+@Database(entities = [UserProfile::class, YiKingCastEntity::class, ArchangelCardCastEntity::class, MirrorSoulAnswerEntity::class], version = 7)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun userProfileDao(): UserProfileDao
     abstract fun yiKingCastDao(): YiKingCastDao
@@ -104,13 +104,22 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        // Pays de naissance et fuseau horaire, pour les retrouver à la réouverture du profil.
+        // Les profils existants restent sans pays ; leur décalage UTC est conservé.
+        private val MIGRATION_6_7 = object : Migration(6, 7) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE user_profile ADD COLUMN birthCountryCode TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE user_profile ADD COLUMN birthZoneId TEXT NOT NULL DEFAULT ''")
+            }
+        }
+
         fun getInstance(context: Context): AppDatabase =
             INSTANCE ?: synchronized(this) {
                 Room.databaseBuilder(
                     context.applicationContext,
                     AppDatabase::class.java,
                     "empreinte_db"
-                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6).build().also { INSTANCE = it }
+                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7).build().also { INSTANCE = it }
             }
     }
 }

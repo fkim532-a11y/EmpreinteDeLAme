@@ -1,0 +1,4 @@
+• New "My day" page, opened from the home screen: Personal Day, Gate of the Day, biorhythms and Mirror of the Soul together on one screen
+• Country of birth in the profile: the UTC offset is now calculated for every country, daylight saving time included
+• Existing profiles: choose your country of birth to check the UTC offset used by Human Design
+• Easier-to-read texts in Yi-King, One-Card Draw and Compatibility

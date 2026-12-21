@@ -412,7 +412,7 @@ private fun CenterRow(result: CompatibilityCenterResult) {
                 text      = result.text,
                 style     = MaterialTheme.typography.bodySmall,
                 color     = BlancNacre.copy(alpha = 0.75f),
-                textAlign = TextAlign.Justify
+                textAlign = TextAlign.Start
             )
         }
     }
@@ -455,7 +455,7 @@ private fun LabeledText(label: String, text: String) {
             text      = text,
             style     = MaterialTheme.typography.bodyMedium,
             color     = BlancNacre.copy(alpha = 0.85f),
-            textAlign = TextAlign.Justify
+            textAlign = TextAlign.Start
         )
     }
 }
@@ -467,7 +467,7 @@ private fun BodyText(text: String?) {
         text      = text,
         style     = MaterialTheme.typography.bodyMedium,
         color     = BlancNacre.copy(alpha = 0.85f),
-        textAlign = TextAlign.Justify
+        textAlign = TextAlign.Start
     )
 }
 

@@ -385,7 +385,7 @@ internal fun ArchangelCardMessage(card: ArchangelCard, theme: String) {
             text = themeContent.situation,
             style = MaterialTheme.typography.bodyLarge,
             color = BlancNacre,
-            textAlign = TextAlign.Justify
+            textAlign = TextAlign.Start
         )
 
         Surface(
@@ -397,7 +397,7 @@ internal fun ArchangelCardMessage(card: ArchangelCard, theme: String) {
                 text = themeContent.conseil,
                 style = MaterialTheme.typography.bodyLarge.copy(fontStyle = FontStyle.Italic),
                 color = BlancNacre,
-                textAlign = TextAlign.Justify,
+                textAlign = TextAlign.Start,
                 modifier = Modifier.padding(16.dp)
             )
         }

@@ -14,5 +14,7 @@ data class UserProfile(
     val birthHour: Int,
     val birthMinute: Int,
     val birthCity: String,
-    val birthUtcOffsetMinutes: Int = 0
+    val birthUtcOffsetMinutes: Int = 0,
+    val birthCountryCode: String = "",   // ex. "CA" ; vide pour les profils d'avant la version 7 de la base
+    val birthZoneId: String = ""         // ex. "America/Toronto"
 )

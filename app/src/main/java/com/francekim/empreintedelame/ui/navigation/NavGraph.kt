@@ -24,6 +24,7 @@ import com.francekim.empreintedelame.ui.biorhythm.BiorhythmScreen
 import com.francekim.empreintedelame.ui.compatibility.CompatibilityScreen
 import com.francekim.empreintedelame.ui.mirrorsoul.MirrorSoulHistoryScreen
 import com.francekim.empreintedelame.ui.mirrorsoul.MirrorSoulScreen
+import com.francekim.empreintedelame.ui.day.DayScreen
 import com.francekim.empreintedelame.ui.destiny.DestinyScreen
 import com.francekim.empreintedelame.ui.identity.IdentityScreen
 import com.francekim.empreintedelame.ui.mirrorhours.MirrorHoursScreen
@@ -106,6 +107,9 @@ fun NavGraph(navController: NavHostController) {
         }
         composable(Screen.Home.route) {
             HomeScreen(navController = navController)
+        }
+        composable(Screen.Day.route) {
+            DayScreen(navController = navController)
         }
         composable(Screen.NumerologyLifePath.route) {
             DestinyScreen(navController = navController)

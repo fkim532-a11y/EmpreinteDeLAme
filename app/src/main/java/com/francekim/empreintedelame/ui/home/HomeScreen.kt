@@ -30,11 +30,13 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -86,6 +88,11 @@ fun HomeScreen(navController: NavController) {
             .getInstance(context.applicationContext as Application)
     )
     val seenModuleIntros by moduleIntroVm.seenModuleIntros.collectAsState()
+    val utcNoteVm: UtcCheckNoteViewModel = viewModel(
+        factory = androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory
+            .getInstance(context.applicationContext as Application)
+    )
+    val profilesToCheck by utcNoteVm.toCheck.collectAsState()
 
     Scaffold(
         bottomBar = { EmpreinteBottomBar(navController) },
@@ -99,6 +106,18 @@ fun HomeScreen(navController: NavController) {
                 backgroundVisible = true
                 kotlinx.coroutines.delay(900)
                 contentVisible = true
+            }
+
+            if (contentVisible && profilesToCheck.isNotEmpty()) {
+                UtcCheckNoteDialog(
+                    profiles = profilesToCheck,
+                    onLater  = { utcNoteVm.markSeen() },
+                    onCheck  = {
+                        val slot = profilesToCheck.first().slot
+                        utcNoteVm.markSeen()
+                        navController.navigate(Screen.Me.route(slot))
+                    }
+                )
             }
 
             AnimatedVisibility(
@@ -152,6 +171,7 @@ fun HomeScreen(navController: NavController) {
                         ) {
                             // Header constellation + titre : zone réduite pour remonter constellation + grille
                             ConstellationTitle(
+                                onDayClick = { navController.navigate(Screen.Day.route) },
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .weight(0.8f)
@@ -220,7 +240,7 @@ fun HomeScreen(navController: NavController) {
 // ─── Header : constellation + titre ──────────────────────────────────────────
 
 @Composable
-private fun ConstellationTitle(modifier: Modifier = Modifier) {
+private fun ConstellationTitle(onDayClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(modifier = modifier) {
         // Constellation d'Orion — remplit tout le header, cy à 60% pour descendre vers les badges
         Canvas(modifier = Modifier.fillMaxSize()) {
@@ -272,12 +292,19 @@ private fun ConstellationTitle(modifier: Modifier = Modifier) {
             drawCircle(starColor, 3.dp.toPx(), betelgeuse)
         }
 
-        // Texte descendu plus bas que la constellation
+        // Texte descendu plus bas que la constellation. Sur un petit écran, il remonte
+        // pour laisser la place au bouton « Ma journée » au-dessus de la grille.
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 92.dp)
+                .layout { measurable, constraints ->
+                    val texts = measurable.measure(constraints.copy(minHeight = 0, maxHeight = Constraints.Infinity))
+                    val room  = constraints.maxHeight + 2.dp.roundToPx() - texts.height
+                    layout(constraints.maxWidth, constraints.maxHeight) {
+                        texts.place(0, room.coerceIn(0, 92.dp.roundToPx()))
+                    }
+                }
         ) {
             Text(
                 text      = stringResource(R.string.app_name),
@@ -294,6 +321,20 @@ private fun ConstellationTitle(modifier: Modifier = Modifier) {
                 color         = BlancNacre.copy(alpha = 0.50f),
                 letterSpacing = 4.sp,
                 textAlign     = TextAlign.Center
+            )
+
+            Spacer(Modifier.height(4.dp))
+
+            Text(
+                text     = stringResource(R.string.home_day_button),
+                style    = MaterialTheme.typography.labelLarge,
+                color    = Or,
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(VioletNuit)
+                    .border(1.2.dp, OrDore, CircleShape)
+                    .clickable(onClick = onDayClick)
+                    .padding(horizontal = 18.dp, vertical = 4.dp)
             )
         }
     }

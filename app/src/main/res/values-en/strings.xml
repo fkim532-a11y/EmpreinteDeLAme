@@ -73,7 +73,6 @@
     <string name="profile_field_hour">Hour</string>
     <string name="profile_field_minutes">Minutes</string>
     <string name="profile_ph_hour">HH</string>
-    <string name="profile_field_birthcity">City of birth</string>
     <string name="profile_err_firstname">Please enter your first name.</string>
     <string name="profile_err_lastname">Please enter your last name.</string>
     <string name="profile_err_day">Invalid day.</string>
@@ -90,8 +89,16 @@
     <string name="profile_err_utc_offset">Invalid UTC offset (between -12 and +14, e.g. +1 or +5.5).</string>
     <string name="profile_err_utc_offset_auto">Enter the birth day, month and year first to calculate automatically.</string>
     <string name="profile_utc_offset_auto_button">Calculate</string>
-    <string name="profile_utc_offset_help">The "Calculate" button applies these rules automatically for France, based on the birth date and time already entered.</string>
-    <string name="profile_utc_offset_help_other_countries">For a birth outside France, enter the time offset from Greenwich (UTC) at the time of your birth.</string>
+    <string name="profile_utc_offset_help">Choose your country of birth, then tap Calculate. You can also correct the offset by hand.</string>
+    <string name="profile_utc_offset_done">✓ Offset calculated: %1$s (%2$s, %5$d-%4$02d-%3$02d at %6$02d:%7$02d)</string>
+    <string name="profile_utc_offset_check_link">Check on timeanddate.com ↗</string>
+    <string name="profile_field_birth_country">Country of birth</string>
+    <string name="profile_field_birth_zone">Major city with the same time</string>
+    <string name="profile_err_birth_zone">Choose a major city with the same time first.</string>
+    <string name="profile_err_birth_country">Choose the country of birth first.</string>
+    <string name="profile_utc_check_hint">⚠ Choose the country, then tap \"Calculate\" to check the offset.</string>
+    <string name="profile_picker_search">Search</string>
+    <string name="profile_picker_empty">No results</string>
 
     <!-- Human Design screen -->
     <string name="human_design_subtitle">Your BodyGraph</string>
@@ -422,4 +429,17 @@
     <string name="compatibility_hd_centers_section">Centers</string>
     <string name="compatibility_no_hd_message">Fill in the birth time for both profiles to unlock the Human Design reading.</string>
     <string name="share_compatibility_title">✨ Compatibility %1$s &amp; %2$s</string>
+
+    <!-- Message après la mise à jour 1.8 -->
+    <string name="utc_note_title">Check your birth time</string>
+    <string name="utc_note_text">The UTC offset is now worked out for you from the country of birth. If it was entered incorrectly, your Human Design may be wrong.\n\nTo check: %1$s\n\nIn each profile: choose the country, tap \"Calculate\", then save.</string>
+    <string name="utc_note_later">Later</string>
+    <string name="utc_note_check">Check</string>
+
+    <!-- Ma journée -->
+    <string name="home_day_button">✦ My day ›</string>
+    <string name="day_title">My day</string>
+    <string name="day_no_profile">Fill in your profile\nin the « Profiles » tab\nto discover your day.</string>
+    <string name="day_answer">Answer</string>
+    <string name="day_read_answer">Read my answer</string>
 </resources>

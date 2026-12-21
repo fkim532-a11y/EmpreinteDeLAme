@@ -4,6 +4,7 @@ sealed class Screen(val route: String) {
     object Intro               : Screen("intro")
     object Onboarding          : Screen("onboarding")
     object Home                : Screen("home")
+    object Day                 : Screen("day")
     object NumerologyLifePath  : Screen("numerology_lifepath")
     object NumerologyPortrait  : Screen("numerology_portrait")
     object NumerologyPredictive: Screen("numerology_predictive")

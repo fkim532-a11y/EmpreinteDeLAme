@@ -481,7 +481,7 @@ private fun BodyText(text: String?) {
         text      = text,
         style     = MaterialTheme.typography.bodyMedium,
         color     = BlancNacre.copy(alpha = 0.85f),
-        textAlign = TextAlign.Justify
+        textAlign = TextAlign.Start
     )
 }
 
